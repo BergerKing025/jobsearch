@@ -42,7 +42,7 @@ nav a.on{color:#fff}
 <script>
 "use strict";
 var KEY="jobtracker-v1",CFG="jobtracker-sync-v1";
-var STATUS={new:"To apply",applied:"Applied",interview:"Interview",offer:"Offer",closed:"Rejected",skipped:"Passed"};
+var STATUS={new:"Pending",applied:"Applied",interview:"Interview",offer:"Offer",closed:"Rejected",skipped:"Passed"};
 var FIELDS=[["company","Company"],["title","Title"],["url","Link"],["location","Location"],["posted","Posted (YYYY-MM-DD)"],["pay","Pay"],["experience","Experience asked"],["fit","Fit / gap"],["about","About the company"]];
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("Couldn't save on this device")}}
@@ -115,7 +115,7 @@ function sortNew(a,b){return (b.sweep||b.added||"").localeCompare(a.sweep||a.add
 function listView(){
   var n=function(s){return alive().filter(function(j){return j.status===s}).length};
   var l=alive().filter(function(j){return j.status===view.filter}).sort(sortNew);
-  return '<div class="head"><h1 class="disp">Jobs</h1><a class="btn" href="#/add">+ Add</a></div>'+pills("filter",[["new","To apply "+n("new")],["skipped","Passed "+n("skipped")]],view.filter)+
+  return '<div class="head"><h1 class="disp">Jobs</h1><a class="btn" href="#/add">+ Add</a></div>'+pills("filter",[["new","Pending "+n("new")],["skipped","Passed "+n("skipped")]],view.filter)+
   (l.map(card).join("")||(alive().length?'<p class="muted">Nothing here.</p>':'<div class="card stack"><p>No jobs yet. Load your sweep file.</p><button class="solid" data-act="import">Import file</button></div>'));
 }
 function trackView(){
